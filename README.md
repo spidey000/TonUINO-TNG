@@ -1,3 +1,12 @@
+# MusicBox NFC: montaje del proyecto
+
+Documentación del fork: [montaje final](docs/musicbox-bebe/FINAL_BUILD.md),
+[lista de compra](docs/musicbox-bebe/SHOPPING.md),
+[BOM CSV](docs/musicbox-bebe/BOM.csv) y [validación](docs/musicbox-bebe/VALIDATION.md).
+Perfil de compilación: `MusicBox_Bebe`. Dos sensores DS18B20 obligatorios.
+
+---
+
 # TonUINO
 Die DIY Musikbox (nicht nur) für Kinder
 

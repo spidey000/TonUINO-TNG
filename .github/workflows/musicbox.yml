@@ -27,6 +27,8 @@ jobs:
         with:
           path: ~/.platformio
           key: musicbox-pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+          restore-keys: |
+            musicbox-pio-${{ runner.os }}-
       - run: pip install platformio==6.2.0
       - run: pio run -e MusicBox_Bebe -e TonUINO_Esp32_W_3
       - uses: actions/upload-artifact@v4

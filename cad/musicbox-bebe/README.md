@@ -1,3 +1,8 @@
+> Este CAD conceptual no pertenece al montaje final cerrado. Sus huecos de encoder y
+> apoyo de figuras no corresponden a la ranura de tarjetas, cinco pulsadores y V75 actuales.
+> No se distribuye como carcasa final ni se da por validada su imprimibilidad/ajuste.
+> La referencia electrónica vigente es [FINAL_BUILD.md](../../docs/musicbox-bebe/FINAL_BUILD.md).
+
 # Cubo compacto — CAD inicial
 
 Archivo: [cube-prototype.scad](cube-prototype.scad)

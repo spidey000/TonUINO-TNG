@@ -14,6 +14,7 @@
 #include <JC_Button.h>
 #include <Preferences.h>
 #include "musicbox_policy.hpp"
+#include "musicbox_thermal.hpp"
 
 class MusicBox {
 public:
@@ -37,6 +38,11 @@ public:
   }
   uint8_t brightness() const { return ledOptions.load() & 0xff; }
   bool quietDuringPlayback() const { return (ledOptions.load() & 256) != 0; }
+#ifdef MUSICBOX_THERMAL
+  MusicBoxThermal thermal;
+  void reportThermalFault();
+  uint8_t previousThermalFault() const { return previousFault; }
+#endif
 private:
   Button power{powerPin, 25, true, true};
   Button lock{lockPin, 25, false, true};
@@ -50,6 +56,9 @@ private:
   std::atomic<uint16_t> ledOptions{12};
   uint16_t savedLedOptions{12};
   uint32_t lastWifiBlink{0}, lastBatteryBlink{0};
+#ifdef MUSICBOX_THERMAL
+  uint8_t previousFault{0};
+#endif
 };
 #endif
 #endif

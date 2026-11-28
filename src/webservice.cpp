@@ -272,7 +272,7 @@ void Webservice::page_musicbox(AsyncWebServerRequest *request) {
 }
 
 void Webservice::musicbox_settings(AsyncWebServerRequest *request) {
-  touch();
+  // Status polling must not keep the radio awake after parents leave it idle.
   auto& box = tonuino.getMusicBox();
   if (request->method() == HTTP_POST) {
     if (!request->hasArg("brightness") || !request->hasArg("quiet")) {
@@ -288,6 +288,7 @@ void Webservice::musicbox_settings(AsyncWebServerRequest *request) {
       request->send(400, "text/plain", "Brillo: 0-32; modo silencioso: 0/1");
       return;
     }
+    touch();
     box.requestLedOptions(brightness, quiet == "1");
   }
   JsonDocument doc;
@@ -295,6 +296,17 @@ void Webservice::musicbox_settings(AsyncWebServerRequest *request) {
   doc["quiet"] = box.quietDuringPlayback();
   doc["locked"] = box.isLocked();
   doc["wifiTimeoutMinutes"] = 10;
+#ifdef MUSICBOX_THERMAL
+  doc["thermalStatus"] = box.thermal.status();
+  doc["thermalLimitC"] = musicbox::ThermalPolicy::stopC;
+  doc["previousThermalFault"] = box.previousThermalFault();
+  for (uint8_t i = 0; i < 2; ++i) {
+    const int16_t value = box.thermal.temperatureHundredths(i);
+    const char* key = i == 0 ? "temperatureA" : "temperatureB";
+    if (value == -32768) doc[key] = nullptr;
+    else doc[key] = value / 100.0f;
+  }
+#endif
   String body;
   serializeJson(doc, body);
   request->send(200, "application/json", body);

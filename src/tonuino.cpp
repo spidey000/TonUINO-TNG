@@ -49,7 +49,13 @@ void Tonuino::setup() {
   // EXT0 wakes on the first edge; require a deliberate 3s hold before starting audio.
   rtc_gpio_deinit(static_cast<gpio_num_t>(MusicBox::powerPin));
   pinMode(MusicBox::powerPin, INPUT_PULLUP);
-  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0) {
+  if (
+#ifdef MUSICBOX_FINAL
+      true // Supply recovery must never restart a child's player unattended.
+#else
+      esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0
+#endif
+      ) {
     const uint32_t pressed = millis();
     while (digitalRead(MusicBox::powerPin) == LOW && uint32_t(millis() - pressed) < 3000)
       delay(10);
@@ -148,6 +154,20 @@ void Tonuino::setup() {
   mp3.init();
 
   // init state machine
+#ifdef MUSICBOX_THERMAL
+  musicbox.thermal.begin();
+  while (!musicbox.thermal.ready() && !musicbox.thermal.failed()) {
+    musicbox.thermal.loop();
+    delay(10);
+  }
+  if (musicbox.thermal.failed()) {
+    mp3.stop();
+    mp3.clearAllQueue();
+    musicbox.reportThermalFault();
+    shutdown();
+    return;
+  }
+#endif
   SM_tonuino::start();
 
   // ignore commands, if buttons already pressed during startup
@@ -224,6 +244,16 @@ void Tonuino::setup_adc() {
 void Tonuino::loop() {
 
   unsigned long  start_cycle = millis();
+#ifdef MUSICBOX_THERMAL
+  musicbox.thermal.loop();
+  if (musicbox.thermal.failed()) {
+    mp3.stop();
+    mp3.clearAllQueue();
+    musicbox.reportThermalFault();
+    shutdown();
+    return;
+  }
+#endif
 #ifdef MUSICBOX_BEBE
   switch (musicbox.readParents()) {
   case musicbox::ParentAction::toggleLock: musicbox.toggleLock(); break;

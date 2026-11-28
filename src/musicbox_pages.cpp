@@ -16,6 +16,7 @@ a{color:#335943}small{display:block;line-height:1.5;color:#526256}output{font-we
 <main><h1>MusicBox</h1>
 <p>La wifi se apaga tras 10 minutos sin actividad. La música funciona sin conexión.</p>
 <p id="lockState"></p>
+<p id="thermalState" role="status"></p>
 <form id="options">
 <label for="brightness">Brillo del LED: <output id="level">12</output></label>
 <input id="brightness" name="brightness" type="range" min="0" max="32" value="12">
@@ -37,6 +38,10 @@ async function load(){
   const response=await fetch('/musicbox_settings');if(!response.ok)throw Error();
   const data=await response.json();brightness.value=data.brightness;level.textContent=data.brightness;
   quiet.checked=data.quiet;document.getElementById('lockState').textContent='Botones infantiles: '+(data.locked?'bloqueados':'activos');
+  if(data.thermalStatus!==undefined){
+   const temp=value=>value===null?'sin lectura':Number(value).toFixed(1)+' °C';
+   document.getElementById('thermalState').textContent='Sondas exteriores: '+temp(data.temperatureA)+' / '+temp(data.temperatureB)+'. Apagado a '+data.thermalLimitC+' °C.'+(data.previousThermalFault?' Hay un fallo térmico anterior registrado.':'');
+  }
  }catch{result.textContent='No se pudo conectar. Activa la wifi con los botones traseros.';}
 }
 document.getElementById('options').onsubmit=async(event)=>{
@@ -47,6 +52,8 @@ document.getElementById('options').onsubmit=async(event)=>{
  }catch{result.textContent='No se pudo guardar. Comprueba la conexión.';}
 };
 load();
+// Status GETs do not renew the server's inactivity timer.
+setInterval(()=>{if(!document.hidden)load();},5000);
 </script></html>
 )html";
 #endif

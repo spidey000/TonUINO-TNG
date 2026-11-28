@@ -8,6 +8,9 @@ void MusicBox::begin() {
   locked = prefs.getBool("locked", false);
   requestLedOptions(prefs.getUChar("brightness", 12), prefs.getBool("quiet", false));
   savedLedOptions = ledOptions.load();
+#ifdef MUSICBOX_THERMAL
+  previousFault = prefs.getUChar("thermalFault", 0);
+#endif
   const uint8_t pins[] = {redPin, greenPin, bluePin};
   for (uint8_t channel = 0; channel < 3; ++channel) {
     pinMode(pins[channel], OUTPUT);
@@ -35,6 +38,20 @@ void MusicBox::toggleLock() {
 void MusicBox::off() {
   for (uint8_t channel = 0; channel < 3; ++channel) ledcWrite(channel, 0);
 }
+
+#ifdef MUSICBOX_THERMAL
+void MusicBox::reportThermalFault() {
+  prefs.putUChar("thermalFault", static_cast<uint8_t>(thermal.fault()));
+  // Critical faults override quiet mode and a user-selected LED brightness of zero.
+  off();
+  for (uint8_t i = 0; i < 3; ++i) {
+    ledcWrite(0, 12);
+    delay(150);
+    off();
+    delay(150);
+  }
+}
+#endif
 
 void MusicBox::loop(bool playing, bool wifi, bool batteryLow) {
   const uint16_t options = ledOptions.load();

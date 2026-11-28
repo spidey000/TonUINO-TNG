@@ -1,25 +1,27 @@
-Categoría,Componente,Especificación,Cantidad,Nota
-Control,ESP32-WROOM-32,Compatible con perfil MusicBox_Bebe y mapa GPIO documentado,1,Para diseño final elegir placa con regulador de bajo consumo sin LED permanente
-NFC,Lector RC522,SPI 3.3 V,1,No PN5180 para este firmware
-Audio,DFPlayer Mini,UART y microSD propios,1,No MAX98357A; verificar chip del módulo y consumo
-Audio,Altavoz,Mono 8 ohm 40-50 mm y volumen moderado,1,Seleccionar sensibilidad y validar nivel acústico en caja
-Almacenamiento,microSD,16-32 GB FAT32,1,Se copia audio desde ordenador; sin carga de audio por wifi
-Controles,Pulsadores infantiles,Grandes momentáneos y retenidos por dentro,3,Pausa anterior siguiente; volumen mediante pulsación larga
-Controles,Pulsadores para padres,Pequeños hundidos momentáneos,2,Encendido y bloqueo; ambos activan wifi
-Controles,Pull-up bloqueo,10 kohm a 3.3 V,1,Obligatorio en GPIO34
-Indicadores,LED RGB,Cátodo común discreto de cuatro patillas,1,Un único indicador frontal con difusor
-Indicadores,Resistencias RGB,1 kohm inicial por canal,3,Validar brillo y corriente con LED real
-Energía,Pack batería,Li-ion 1S 3.7 V nominal 4.2 V carga unos 20000 mAh con protección eléctrica y térmica autónoma,1,Pack ensamblado de fabricante trazable; BPI candidato con NTC y protecciones por confirmar
-Energía,Cargador conmutado 1S,Familia TI BQ25606 candidata hasta 3 A con power-path NTC y permiso externo,1,No usar la selección MCP73871 anterior; cerrar placa TS temporizador y fuente antes de compra
-Seguridad,NTC de batería,Integrada por fabricante con curva tolerancia y límites documentados,1,Actúa sobre cargador sin ESP32; confirmar detección de circuito abierto y corto
-Seguridad,Sensores digitales adicionales,DS18B20 originales alimentados a 3.3 V con tres hilos,2,Batería y zona de carga; firmware e identificación por ROM pendientes
-Seguridad,Pull-up de bus de sensores,4.7 kohm a 3.3 V como punto de partida,1,Validar con longitud y capacidad del cableado; GPIO sin asignar hasta cerrar esquema
-Seguridad,Protección térmica independiente,Corte de carga y descarga autónomo del pack y barrera de temperatura de carga,1 juego,Verificar ventana del pack; JEITA nominal del BQ25606 no garantiza 0 a 45 C
-Seguridad,Fusible DC y portafusible,No rearmable cerca del pack dimensionado con corriente de carga y cableado,1,Referencia y curva pendientes del circuito final
-Seguridad,Fuente y entrada de carga,USB-C 5 V con corriente documentada y limitación de entrada,1,No asumir 3 A por llevar USB-C; validar cable y reconocimiento de fuente
-Energía,Regulación,Salidas adecuadas a ESP32 RC522 y DFPlayer con bajo consumo en reposo,1 juego,Dimensionar picos de audio y medir conjunto
-Energía,Medición batería,Divisor 100k/100k más condensador 100nF,1 juego,Calibrar ADC GPIO35; nunca conectar celda directa
-Energía,Circuito de corte,Enclavamiento con encendido físico y ruta autónoma de protección de carga,1,Obligatorio en diseño objetivo 20 Ah; adaptación y validación del circuito pendientes
-Montaje,Carcasa y difusor,Impresión sencilla con ranura y cierre atornillado,1 juego,Adaptar CAD a módulos reales
-NFC,Tarjetas y carcasas,NTAG213 compatibles encapsuladas en carcasas impresas finas,5+,Validar lectura con espesor definitivo
-Montaje,Cableado conectores y tornillos,Con polaridad marcada y fijación interior,1 lote,Sin conexiones sueltas
+Categoría,Componente,Cantidad de compra,Precio unitario mostrado EUR,Proveedor,Enlace,Uso
+Control,ESP32 DevKit V1 WROOM-32 USB-C,1,5.9,ElectroHobby,https://www.electrohobby.es/esp32/448-esp32-devkit.html,30 pines; extraíble para programar por USB
+Energía,Voltaic V75 actual 20100 mAh 72 Wh,1,110.7,SeeSense UE,https://seesense.eu/products/power/batteries/battery-voltaic-v75-71wh-lithium-with-always-on-capability/,Precio mostrado con IVA local; se ajusta por destino. Pack cerrado sin abrir
+Energía,Fuente oficial Raspberry Pi USB-C 5.1 V 3 A SC1412,1,9.95,Tiendatec,https://www.tiendatec.es/raspberry-pi/raspberry-pi-alimentacion/1093-alimentador-oficial-raspberry-pi-4-usb-c-5v-3a-15w-negro-5056561801179.html,Cargar V75 por entrada lateral; no por puerto PD al usar Always On
+Energía,Pololu S7V8F3 3.3 V,1,10.83,BricoGeek,https://tienda.bricogeek.com/convertidores-de-voltaje/1004-conversor-step-upstep-down-33v1a-s7v8f3.html,Entrada 5 V; salida ESP32 RC522 y sensores. No alimentar DFPlayer desde este regulador
+Energía,Cable USB-A a DC 5.5x2.1 5 V 2 A 24AWG,1,3.95,Tiendatec,https://www.tiendatec.es/electronica/cables/alimentacion/804-cable-alimentacion-usb-5v-a-dc-jack-8472496009829.html,Salida USB-A Always On de V75; positivo central
+Energía,Adaptador jack DC 5.5x2.1 APJ,1,0.99,ElectroHobby,https://www.electrohobby.es/jack-alimentacion/29-adaptador-power-jack-55-21.html,Entrada de 5 V para distribución soldada en PCB
+NFC,Lector RC522 SPI,1,1.99,ElectroHobby,https://www.electrohobby.es/rfid-nfc/355-rfid-rc522.html,Alimentación y señales 3.3 V
+NFC,NTAG213 pack de cuatro etiquetas de 25 mm,2,1.75,Tiendatec,https://www.tiendatec.es/maker-zone/rf-rfid-nfc/524-etiqueta-ntag213-mifare-ultralight-nfc-1356-mhz-regrabable-pack-x4-8405241220019.html,Ocho tarjetas con carcasa impresa; sin microrruptor
+Audio,DFRobot DFPlayer Mini DFR0299 original,1,6.16,Farnell España,https://es.farnell.com/dfrobot/dfr0299/mini-reproductor-mp3-dfplayer/dp/3517866,5.09 EUR sin IVA x1.21 redondeado; UART 3.3 V y alimentación 5 V
+Audio,Altavoz mono 8 ohm 2 W 28 mm,1,1.49,ElectroHobby,https://www.electrohobby.es/sonido/305-altavoz-2w-28mm.html,Entre SPK1 y SPK2; ninguno a GND
+Audio,MicroSD 16 GB clase 10,1,5.49,ElectroHobby,https://www.electrohobby.es/entradassalidas/784-tarjeta-micro-sd-16gb.html,FAT32; ranura del DFPlayer; no comprar lector externo de microSD
+Temperatura,DS18B20 One-Wire SEN-0006,2,1.15,BricoGeek,https://tienda.bricogeek.com/sensores/41-sensor-de-temperatura-ds18b20-one-wire.html,Tres hilos a 3.3 V; dos unidades obligatorias en GPIO15
+Controles,Pulsador arcade verde 33 mm,3,4.49,ElectroHobby,https://www.electrohobby.es/pulsadores/198-boton-arcade-verde-33mm.html,Usar COM y NO; LED del botón sin conectar; fondo 66 mm
+Controles,Pulsador panel 7 mm verde,2,0.99,ElectroHobby,https://www.electrohobby.es/pulsadores/108-pulsador-panel-verde-7mm.html,Encendido y bloqueo para padres; montar hundidos
+Indicadores,Pack de diez RGB 5 mm cátodo común,1,1.5,ElectroHobby,https://www.electrohobby.es/diodo-led/247-led-rgb-5mm-c-comun.html,Usar un LED discreto de cuatro patas
+Pasivos,Kit de 600 resistencias 1% 1/4 W,1,3.99,ElectroHobby,https://www.electrohobby.es/resistencia-fija/376-kit-resistencias.html,Usar 4x1k LED/UART; 1x10k bloqueo; 1x4.7k OneWire
+Pasivos,Condensador 100 nF 50 V,3,0.1,ElectroHobby,https://www.electrohobby.es/condensadores/983-condensador-multicapa-100-nf.html,Desacoplo RC522 y dos sensores
+Pasivos,Kit de 120 condensadores electrolíticos,1,3.63,ElectroHobby,https://www.electrohobby.es/condensadores/380-kit-condensadores.html,Usar 220 uF 16 V junto al DFPlayer; 100 uF en distribución
+Montaje,Placa perforada doble cara 7x9 cm,1,1.2,ElectroHobby,https://www.electrohobby.es/placa-universal/917-placa-doble-cara-7x9.html,Montaje soldado; no dejar protoboard ni Dupont sueltos
+Montaje,Tira de 40 pines macho,1,0.22,ElectroHobby,https://www.electrohobby.es/tiras-de-pines/235-tira-40-pin-macho-plateado.html,Para los módulos que no los incluyan
+Montaje,Tira de 40 pines hembra,2,0.35,ElectroHobby,https://www.electrohobby.es/tiras-de-pines/4-tira-40-pin-hembra.html,ESP32 y DFPlayer extraíbles; retención mecánica adicional
+Montaje,Cable multifilar bicolor CMB05 por metro,2,0.69,ElectroHobby,https://www.electrohobby.es/cables/52-multifilar-bicolor-05mm.html,Tramos de alimentación y altavoz cortos
+Montaje,Cable multifilar ocho conductores CM8022 por metro,1,0.99,ElectroHobby,https://www.electrohobby.es/cables/56-multifilar-8x-022mm.html,Señales SPI UART OneWire y pulsadores
+Montaje,Termorretráctil 328 piezas,1,3.49,ElectroHobby,https://www.electrohobby.es/consumibles-electronicos/972-termoretractil-328-piezas.html,Aislar empalmes y patas sin cubrir cara de contacto del sensor
+Montaje,Kit tornillería y separadores M3 nylon,1,6.05,ElectroHobby,https://www.electrohobby.es/tornilleria/394-kit-estuche-180-tornilleria-nylon-m3.html,Montaje interno retenido y caja atornillada
+Programación,Cable USB-A a USB-C 1 m,1,1.99,ElectroHobby,https://www.electrohobby.es/cables-usb/590-cable-usb-tipo-c.html,Solo ESP32 separado de la alimentación externa
