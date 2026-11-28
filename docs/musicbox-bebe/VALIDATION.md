@@ -5,13 +5,18 @@ UART hardware, dos DS18B20 con OneWire 2.3.8 y alimentación desde V75 cerrado.
 
 | Comprobación | Resultado |
 |---|---|
-| Pruebas CMake/CTest | 614/614 aprobadas localmente |
+| Pruebas CMake/CTest | 614/614 aprobadas localmente y en GitHub Actions |
 | Reglas térmicas | Tres lecturas antes de habilitar; ambos sensores; frío/calor; NaN/inf; pérdida/caducidad; no reanudación automática; rollover |
 | Reglas de padres/RGB/timeout | Aprobadas |
 | JavaScript del panel | `node --check` correcto |
 | BOM CSV y enlaces relativos | Comprobados |
 | Formato del diff | `git diff --check` correcto |
-| Compilación ESP32 | En ejecución; se actualiza esta fila con el resultado observado |
+| Compilación ESP32 | `MusicBox_Bebe` y `TonUINO_Esp32_W_3`: SUCCESS en GitHub Actions |
+
+Ejecución verificada: [GitHub Actions 46143347568](https://github.com/spidey000/TonUINO-TNG/actions/runs/46143347568),
+código `249c8ce5fed8ac11fd4f2d4d349d547a6b448e55`. El perfil final usa 60.272 bytes de RAM
+(18,4 %) y 1.773.549 bytes de flash (90,2 %). Se generaron `firmware.bin`, `bootloader.bin`
+y `partitions.bin` en el [artefacto MusicBox_Bebe](https://github.com/spidey000/TonUINO-TNG/actions/runs/46143347568/artifacts/15262379046).
 
 Las pruebas térmicas son de la política independiente del hardware. La compilación verifica
 la integración y los tipos, no simula sensores reales ni sus tiempos de respuesta física.
